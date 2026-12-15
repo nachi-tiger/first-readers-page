@@ -110,7 +110,7 @@
       <div class="price">148 ₪</div>
       <p class="hint">תשלום חד-פעמי, בכרטיס אשראי, ביט, אפל פיי או גוגל פיי. אחרי התשלום ההרשמה עוברת אליי לאישור, וכשהיא מאושרת הפרק הראשון מגיע למייל. אם לא אוכל לאשר, התשלום יוחזר במלואו.</p>
       <p>הסכום חוזר אליכם, או הופך לעותק חתום, כשתמסרו משוב כמוסכם.</p>
-      <div class="nav"><button class="back" data-go="1">חזרה</button><a class="next" id="n3" href="https://live.payme.io/sale/template/SALE1797-350285QT-SETY6IN0-YPARCMI1">לתשלום מאובטח</a></div>
+      <div class="nav"><button class="back" data-go="1">חזרה</button><a class="next" id="n3" target="_blank" rel="noopener" href="https://live.payme.io/sale/template/SALE1797-350285QT-SETY6IN0-YPARCMI1">לתשלום מאובטח</a></div>
       <div class="tiny"><a href="#" id="codeLink">קוד גישה</a></div>
       <div id="codeBox" style="display:none;margin-top:14px">
         <label class="f" for="cd">קוד גישה</label><input type="text" id="cd" autocomplete="off">
@@ -133,9 +133,9 @@
     <!-- 4 -->
     <div class="screen">
       <div class="meta">כמעט סיימנו</div>
-      <h2>נפתח מייל מוכן</h2>
-      <p>לחצו "שליחה" במייל שנפתח, והרשמתכם תיקלט תוך שעה.</p>
-      <p style="display:none"> אני מאשר כל קורא באופן אישי, ואחזור אליכם בקרוב. ברגע שתאושרו, הפרק הראשון יגיע למייל, ומשם פרק בשבוע, מדי חמישי, אחרי שתמלאו את המשוב על הקודם. אם לא אוכל לאשר, תקבלו החזר מלא.</p>
+      <h2 id="doneH">נפתח מייל מוכן</h2>
+      <p id="doneP">לחצו "שליחה" במייל שנפתח, והרשמתכם תיקלט תוך שעה.</p>
+      <p> אני מאשר כל קורא באופן אישי, ואחזור אליכם בקרוב. ברגע שתאושרו, הפרק הראשון יגיע למייל, ומשם פרק בשבוע, מדי חמישי, אחרי שתמלאו את המשוב על הקודם. אם לא אוכל לאשר, תקבלו החזר מלא.</p>
       
     </div>
   </div>
@@ -158,6 +158,9 @@
     NAME=n;MAIL=e;go(1)};
   document.getElementById('ok').onchange=function(){document.getElementById('n2').disabled=!this.checked};
   document.getElementById('n2').onclick=function(){go(2)};
+  document.getElementById('n3').onclick=function(){setTimeout(function(){
+    document.getElementById('doneH').textContent='ההרשמה בדרך';
+    document.getElementById('doneP').textContent='השלימו את התשלום בלשונית שנפתחה. תוך שעה יגיע אליכם מייל שמאשר שההרשמה התקבלה, לכתובת שהקלדתם בדף התשלום. אם לא הגיע, שווה לבדוק בספאם.';go(3)},300)};
   document.getElementById('codeLink').onclick=function(ev){ev.preventDefault();document.getElementById('codeBox').style.display='block'};
   document.getElementById('cdGo').onclick=function(ev){ev.preventDefault();var c=document.getElementById('cd').value.trim();if(!c)return;
     location.href='mailto:nachi.muar@gmail.com?subject='+encodeURIComponent('קוד גישה')+'&body='+encodeURIComponent('קוד: '+c+'\nשם: '+NAME+'\nמייל: '+MAIL+'\n\n(מספיק ללחוץ שליחה)');go(3)};
