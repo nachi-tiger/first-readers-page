@@ -135,7 +135,7 @@
       <label class="f" for="wn">איך קוראים לך?</label><input type="text" id="wn">
       <label class="f" for="we">מייל</label><input type="email" id="we" placeholder="name@example.com">
       <div class="nav"><span></span><button class="next" id="wb">הצטרפות לרשימה</button></div>
-      <p id="wdone" style="display:none;color:var(--gold);margin-top:14px">נפתח מייל מוכן. לחצו "שליחה" כדי להצטרף לרשימה.</p>
+      <div id="wdone" style="display:none;margin-top:18px"></div>
     </div>
 
     <!-- 4 -->
@@ -143,7 +143,7 @@
       <div class="meta" id="doneM">כמעט סיימנו</div>
       <h2 id="doneH">נפתח מייל מוכן</h2>
       <p id="doneP">לחצו "שליחה" במייל שנפתח, והרשמתכם תיקלט תוך שעה.</p>
-      <p id="doneQ"> אני מאשר כל קורא באופן אישי, ואחזור אליכם בקרוב. ברגע שתאושרו, הפרק הראשון יגיע למייל, ומשם פרק בשבוע, מדי חמישי, אחרי שתמלאו את המשוב על הקודם. אם לא אוכל לאשר, תקבלו החזר מלא.</p>
+      <div id="doneQ"> אני מאשר כל קורא באופן אישי, ואחזור אליכם בקרוב. ברגע שתאושרו, הפרק הראשון יגיע למייל, ומשם פרק בשבוע, מדי חמישי, אחרי שתמלאו את המשוב על הקודם. אם לא אוכל לאשר, תקבלו החזר מלא.</div>
       
     </div>
   </div>
@@ -180,16 +180,44 @@
   document.getElementById('n2').onclick=function(){go(2)};
   document.getElementById('codeLink').onclick=function(ev){ev.preventDefault();document.getElementById('codeBox').style.display='block'};
   document.getElementById('cdGo').onclick=function(ev){ev.preventDefault();var c=document.getElementById('cd').value.trim();if(!c)return;
-    location.href='mailto:nachi.muar@gmail.com?subject='+encodeURIComponent('קוד גישה')+'&body='+encodeURIComponent('קוד: '+c+'\nשם: '+NAME+'\nמייל: '+MAIL+'\nטלפון: '+PHONE+'\nאינסטגרם: '+IG+'\n\n(מספיק ללחוץ שליחה)');document.getElementById('doneQ').style.display='none';go(3)};
-  document.getElementById('wb').onclick=function(){var n=document.getElementById('wn').value.trim(),e=document.getElementById('we').value.trim();if(n&&/^\S+@\S+\.\S+$/.test(e)){location.href='mailto:nachi.muar@gmail.com?subject='+encodeURIComponent('רשימת המתנה')+'&body='+encodeURIComponent('שם: '+n+'\nמייל: '+e+'\n\n(מספיק ללחוץ שליחה)');document.getElementById('wdone').style.display='block'}};
+    var body='קוד: '+c+'\n'+profileBody();
+    document.getElementById('doneM').textContent='כמעט סיימנו';
+    document.getElementById('doneH').textContent='עוד שליחה אחת';
+    document.getElementById('doneP').innerHTML='כדי שאקבל את הבקשה שלכם צריך לשלוח מייל אחד אליי. הוא כבר מוכן, ורק צריך לשלוח אותו.';
+    mailBox(document.getElementById('doneQ'),'קוד גישה',body,'<b style="color:var(--gold)">תודה.</b> ההרשמה תיקלט תוך שעה ותקבלו אישור למייל. אם עברה שעה ולא הגיע דבר, כתבו לי ל-<span dir="ltr">'+OWN+'</span>.');
+    go(3)};
+  document.getElementById('wb').onclick=function(){var n=document.getElementById('wn').value.trim(),e=document.getElementById('we').value.trim();
+    if(!n||!/^\S+@\S+\.\S+$/.test(e)){return}
+    var box=document.getElementById('wdone');box.style.display='block';
+    mailBox(box,'רשימת המתנה','שם: '+n+'\nמייל: '+e,'<b style="color:var(--gold)">תודה.</b> תוכלו לצפות לעדכון ממני כשהספר יהיה מוכן.');
+    box.querySelector('.mback').onclick=function(){box.style.display='none';box.innerHTML=''}};
   [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){b.onclick=function(){go(+b.dataset.go)}});
-  function profileMail(){return 'mailto:nachi.muar@gmail.com?subject='+encodeURIComponent('פרטי נרשם')+'&body='+encodeURIComponent('שם: '+NAME+'\nמייל: '+MAIL+'\nטלפון: '+PHONE+'\nאינסטגרם: '+IG+'\n\n(מספיק ללחוץ שליחה)')}
+  var OWN='nachi.muar@gmail.com';
+  function mlink(s,b){return 'mailto:'+OWN+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)}
+  function glink(s,b){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+OWN+'&su='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)}
+  function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+  var ALT='display:inline-block;border:1px solid var(--line);color:var(--text);background:none;padding:10px 16px;border-radius:999px;font:inherit;font-size:14px;margin:4px 0 4px 8px;text-decoration:none;cursor:pointer';
+  function mailBox(el,sub,body,afterHtml){
+    el.innerHTML='<a class="next" href="'+esc(mlink(sub,body))+'">פתיחת המייל המוכן</a>'
+      +'<p class="hint" style="margin:10px 0 18px">לחצו על הכפתור, ובמייל שייפתח לחצו "שליחה". ההרשמה נקלטת רק אחרי שהמייל נשלח.</p>'
+      +'<p class="hint" style="margin:0 0 6px"><b>המייל לא נפתח, או שלא מצאתם אותו?</b> אפשר לשלוח בדרך אחרת:</p>'
+      +'<a style="'+ALT+'" target="_blank" rel="noopener" href="'+esc(glink(sub,body))+'">פתיחה ב-Gmail</a>'
+      +'<button type="button" style="'+ALT+'" class="mcopy">העתקת הפרטים</button>'
+      +'<p class="hint" style="margin:8px 0 6px">או לשלוח ידנית מכל תוכנת מייל אל <b dir="ltr">'+OWN+'</b>, עם הנושא <b>'+esc(sub)+'</b>, ובתוכן המייל:</p>'
+      +'<textarea readonly rows="5" style="width:100%;box-sizing:border-box;background:var(--card,#161616);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:13px">'+esc(body)+'</textarea>'
+      +'<div class="nav"><button type="button" class="back mback">חזרה</button><button type="button" class="next mdone">שלחתי את המייל</button></div>';
+    var ta=el.querySelector('textarea');
+    el.querySelector('.mcopy').onclick=function(){var b=this;try{navigator.clipboard.writeText(body).then(function(){b.textContent='הועתק'})}catch(x){}ta.select();try{document.execCommand('copy');b.textContent='הועתק'}catch(x){}};
+    el.querySelector('.mback').onclick=function(){go(2)};
+    el.querySelector('.mdone').onclick=function(){el.innerHTML=afterHtml};
+  }
+  function profileBody(){return 'שם: '+NAME+'\nמייל: '+MAIL+'\nטלפון: '+PHONE+'\nאינסטגרם: '+IG}
   if(RET==='success'){
     document.getElementById('doneM').textContent='התשלום התקבל';
     document.getElementById('doneH').textContent='תודה, ההרשמה אצלי';
-    document.getElementById('doneP').innerHTML='ההרשמה שלכם ממתינה עכשיו לאישור שלי. תוך שעה יגיע מייל שמאשר שהיא התקבלה, ואם אאשר, יגיע גם הפרק הראשון.<br><br>עוד צעד קטן, כדי שאכיר אתכם: לחצו על הכפתור, ובמייל שייפתח לחצו "שליחה".';
-    document.getElementById('doneQ').innerHTML='<a class="next" id="pm" href="#">שליחת הפרטים אליי</a>';
-    document.getElementById('pm').href=profileMail();
+    document.getElementById('doneP').innerHTML='ההרשמה שלכם ממתינה עכשיו לאישור שלי. תוך שעה יגיע מייל שמאשר שהיא התקבלה, ואם אאשר, יגיע גם הפרק הראשון.<br><br>עוד צעד קטן, כדי שאכיר אתכם. הוא לא חובה, וההרשמה נקלטה גם בלעדיו:';
+    mailBox(document.getElementById('doneQ'),'פרטי נרשם',profileBody(),'<b style="color:var(--gold)">תודה.</b> הפרטים הגיעו אליי, ואחזור אליכם בקרוב.');
+    document.querySelector('#doneQ .mback').style.display='none';
     go(3);
   } else if(RET==='error'){go(2);document.getElementById('n3').insertAdjacentHTML('beforebegin','<p class="err" style="display:block">התשלום לא הושלם. אפשר לנסות שוב.</p>');}
 </script>
