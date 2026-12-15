@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משוב על הפרק · בין חושך לאור</title>
+<style>
+  :root{--bg:#0B0B0B;--card:#161616;--line:#2A2A2A;--gold:#DAA520;--text:#F3EFE6;--muted:#A8A39A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,'Segoe UI',sans-serif;direction:rtl;min-height:100vh;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:560px;padding:18px 16px 40px}
+  .demo{font-size:12px;color:var(--muted);text-align:center;margin-bottom:10px}
+  .head{border-radius:16px 16px 0 0;overflow:hidden;background:#000;line-height:0}
+  .head div{height:96px;background:linear-gradient(115deg,#000 0%,#000 44%,#3a3326 47%,#f3efe6 48.2%,#c9b27a 49.4%,#1a1a1a 51%,#000 54%,#000 100%);display:flex;align-items:center;justify-content:center;line-height:1}
+  .head span{font-family:'Times New Roman',David,serif;font-size:30px;font-weight:700;color:#F3EFE6;text-shadow:0 0 18px rgba(255,255,255,.35)}
+  .bar{height:3px;background:var(--gold)}
+  .card{background:var(--card);border-radius:0 0 16px 16px;padding:24px 24px 28px}
+  .prog{display:flex;gap:6px;margin-bottom:22px;direction:rtl}
+  .prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+  .prog i.on{background:var(--gold)}
+  .meta{font-size:12px;letter-spacing:1px;color:var(--gold)}
+  h2{font-family:'Times New Roman',David,serif;font-size:26px;line-height:1.3;margin:10px 0 6px}
+  .hint{font-size:14px;color:var(--muted);margin:0 0 20px;line-height:1.6}
+  .scale{display:flex;gap:10px;justify-content:space-between}
+  .scale button{flex:1;height:58px;border-radius:12px;border:1px solid var(--line);background:#1f1d18;color:var(--text);font-size:22px;font-family:'Times New Roman',serif;cursor:pointer}
+  .scale button.sel,.scale button:hover{border-color:var(--gold);background:var(--gold);color:#0B0B0B}
+  .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+  textarea{width:100%;min-height:120px;border-radius:12px;border:1px solid var(--line);background:#1f1d18;color:var(--text);padding:14px;font-size:16px;font-family:inherit;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--gold)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .chips button{border-radius:999px;border:1px solid var(--line);background:#1f1d18;color:var(--text);padding:9px 16px;font-size:14px;cursor:pointer}
+  .chips button.sel{background:var(--gold);color:#0B0B0B;border-color:var(--gold)}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+  .next{background:var(--gold);color:#0B0B0B;border:0;border-radius:999px;font-weight:700;font-size:17px;padding:14px 36px;cursor:pointer}
+  .next:disabled{opacity:.35;cursor:default}
+  .back{background:none;border:0;color:var(--muted);font-size:14px;cursor:pointer}
+  .req{color:var(--gold);font-size:12px}
+  .screen{display:none}.screen.on{display:block}
+  .thanks{text-align:center;padding:20px 0}
+  .thanks h2{font-size:30px}
+  .note{font-size:12px;color:#8F8A80;margin-top:22px;line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><div><span>בין חושך לאור</span></div></div>
+  <div class="bar"></div>
+  <div class="card">
+    <div class="prog" id="prog"></div>
+
+    <div class="screen on" data-req="1">
+      <div class="meta" id="who">משוב על הפרק</div>
+      <h2>כמה רצית להמשיך לקרוא בסוף הפרק?</h2>
+      <p class="hint">לא "כמה זה טוב", אלא כמה רצית עוד.</p>
+      <div class="scale" id="scale"></div>
+      <div class="ends"><span>לא ממש</span><span>לא יכולתי להפסיק</span></div>
+    </div>
+
+    <div class="screen">
+      <div class="meta">שאלה 2 מתוך 5</div>
+      <h2>הרגע או המשפט שהכי נשאר איתך</h2>
+      <p class="hint">מספיק משפט אחד, אפשר גם לצטט.</p>
+      <textarea placeholder="כאן כותבים..."></textarea>
+    </div>
+
+    <div class="screen">
+      <div class="meta">שאלה 3 מתוך 5</div>
+      <h2>איפה איבדת עניין, או התבלבלת?</h2>
+      <p class="hint">אפשר לבחור, ואם יש פרט להוסיף, אפשר לכתוב.</p>
+      <div class="chips"><button>בשום מקום</button><button>התחלה</button><button>אמצע</button><button>סוף</button><button>לא הבנתי משהו</button></div>
+      <textarea placeholder="אפשר לצטט משפט או להסביר (לא חובה)"></textarea>
+    </div>
+
+    <div class="screen" data-req="1">
+      <div class="meta">שאלה 4 מתוך 5 · <span class="req">חובה</span></div>
+      <h2>דבר אחד לשנות, לקצר או להוסיף</h2>
+      <p class="hint">גם דבר קטן. זה הדבר הכי עוזר לי.</p>
+      <textarea id="must" placeholder="כאן כותבים..."></textarea>
+    </div>
+
+    <div class="screen">
+      <div class="meta">שאלה 5 מתוך 5</div>
+      <h2>משהו שהרגיש לך רגיש מדי, לא הוגן או לא נעים?</h2>
+      <p class="hint">לאדם, לקהילה, לי או לך. זו הזכות שלך, ואף אחד לא יראה את זה חוץ ממני.</p>
+      <textarea placeholder="אפשר להשאיר ריק"></textarea>
+    </div>
+
+    <div class="screen thanks">
+      <h2>תודה, זה עוזר לי מאוד.</h2>
+      <p class="hint">נפתח מייל מוכן אליי. מספיק ללחוץ "שליחה" שם, והמשוב מגיע אליי.<br>הפרק הבא יגיע ביום חמישי, אחרי שהמשוב יתקבל.</p>
+    </div>
+
+    <div class="nav" id="nav"><button class="back" id="back">חזרה</button><button class="next" id="next">הבא</button></div>
+  </div>
+</div>
+<script>
+  const screens=[...document.querySelectorAll('.screen')];
+  const prog=document.getElementById('prog');
+  const next=document.getElementById('next'), back=document.getElementById('back'), nav=document.getElementById('nav');
+  let i=0, rated=false;
+  for(let k=0;k<5;k++){const b=document.createElement('i');prog.appendChild(b)}
+  const scale=document.getElementById('scale');
+  for(let n=1;n<=5;n++){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{[...scale.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');rated=true;update()};scale.appendChild(b)}
+  document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>b.classList.toggle('sel'));
+  const must=document.getElementById('must'); must.oninput=update;
+  function update(){
+    screens.forEach((s,k)=>s.classList.toggle('on',k===i));
+    [...prog.children].forEach((p,k)=>p.classList.toggle('on',k<=Math.min(i,4)));
+    back.style.visibility=(i===0||i===5)?'hidden':'visible';
+    nav.style.display=i===5?'none':'flex';
+    next.textContent=i===4?'שליחה':'הבא';
+    next.disabled=(i===0&&!rated)||(i===3&&must.value.trim().length<3);
+  }
+  const P=new URLSearchParams(location.search);
+  const T=P.get('t')||'', C=P.get('c')||'', N=P.get('n')||'';
+  if(N||C) document.getElementById('who').textContent=(C==='0'?'פרולוג':'פרק '+C)+(N?' · שלום '+N:'');
+  function send(){
+    const tx=[...document.querySelectorAll('textarea')].map(t=>t.value.trim());
+    const chips=[...document.querySelectorAll('.chips button.sel')].map(b=>b.textContent).join(', ');
+    const rate=[...scale.children].findIndex(x=>x.classList.contains('sel'))+1;
+    const body='טוקן: '+T+'\nפרק: '+C+'\nשם: '+N+'\n\nכמה רציתי להמשיך (1-5): '+rate+'\nמה נשאר איתי: '+tx[0]+'\nאיפה איבדתי עניין: '+chips+' '+tx[1]+'\nדבר אחד לשנות: '+tx[2]+'\nרגיש או לא נעים: '+tx[3]+'\n';
+    location.href='mailto:nachi.muar@gmail.com?subject='+encodeURIComponent('משוב')+'&body='+encodeURIComponent(body);
+  }
+  next.onclick=()=>{if(i===4)send();i++;update()}; back.onclick=()=>{i--;update()};
+  update();
+</script>
+</body>
+</html>
