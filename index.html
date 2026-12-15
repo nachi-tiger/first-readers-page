@@ -64,15 +64,15 @@
       <h2>רוצים לקרוא את הספר לפני כולם?</h2>
       <div class="spots" id="spots"></div>
       <p class="hint">פרק בשבוע, ובתמורה משוב כן. כמה פרטים וסיימנו.</p>
-      <label class="f" for="nm">איך קוראים לך?</label>
-      <input type="text" id="nm" autocomplete="off">
-      <label class="f" for="em">באיזה מייל נשלח לך את הפרקים?</label>
-      <input type="email" id="em" autocomplete="off" placeholder="name@example.com">
-      <label class="f" for="ph">מספר טלפון</label>
-      <input type="text" id="ph" inputmode="tel" autocomplete="off" placeholder="050-0000000">
-      <label class="f" for="ig">קישור לעמוד האינסטגרם שלך</label>
-      <input type="text" id="ig" autocomplete="off" placeholder="instagram.com/...">
-      <p class="hint" style="margin:8px 0 0">כדי שאכיר מי הקוראים שלי. הפרטים נשארים אצלי בלבד.</p>
+      <label class="f" for="nm">איך קוראים לך? *</label>
+      <input type="text" id="nm" required autocomplete="off">
+      <label class="f" for="em">באיזה מייל נשלח לך את הפרקים? *</label>
+      <input type="email" id="em" required autocomplete="off" placeholder="name@example.com">
+      <label class="f" for="ph">מספר טלפון *</label>
+      <input type="text" id="ph" required inputmode="tel" autocomplete="off" placeholder="050-0000000">
+      <label class="f" for="ig">קישור לעמוד האינסטגרם שלך *</label>
+      <input type="text" id="ig" required autocomplete="off" placeholder="instagram.com/...">
+      <p class="hint" style="margin:8px 0 0">כל השדות חובה, כדי שאכיר מי הקוראים שלי. הפרטים נשארים אצלי בלבד.</p>
       <div class="err" id="err1"></div>
       <div class="nav"><span></span><button class="next" id="n1">המשך</button></div>
     </div>
@@ -163,8 +163,14 @@
     [].slice.call(prog.children).forEach(function(b,k){b.classList.toggle('on',k<=i)});window.scrollTo(0,0)}
   if(!RET)go(0);
   document.getElementById('n1').onclick=function(){
-    var n=document.getElementById('nm').value.trim(),e=document.getElementById('em').value.trim();
-    if(!n||!/^\S+@\S+\.\S+$/.test(e)){document.getElementById('err1').textContent='נא למלא שם ומייל תקין.';return}
+    var n=document.getElementById('nm').value.trim(),e=document.getElementById('em').value.trim(),p=document.getElementById('ph').value.trim(),g=document.getElementById('ig').value.trim();
+    var bad=null,msg='';
+    if(!n){bad='nm';msg='נא למלא שם.'}
+    else if(!/^\S+@\S+\.\S+$/.test(e)){bad='em';msg='נא למלא כתובת מייל תקינה.'}
+    else if(p.replace(/\D/g,'').length<9){bad='ph';msg='נא למלא מספר טלפון תקין.'}
+    else if(!/instagram\.com\/|^@?[A-Za-z0-9._]{2,30}$/i.test(g)){bad='ig';msg='נא למלא קישור לעמוד האינסטגרם, או את שם המשתמש.'}
+    ['nm','em','ph','ig'].forEach(function(k){document.getElementById(k).style.borderColor=(k===bad?'#e08b8b':'')});
+    if(bad){document.getElementById('err1').textContent=msg;document.getElementById(bad).focus();return}
     document.getElementById('err1').textContent='';
     NAME=n;MAIL=e;PHONE=document.getElementById('ph').value.trim();IG=document.getElementById('ig').value.trim();
     try{localStorage.setItem('fr',JSON.stringify({n:NAME,e:MAIL,p:PHONE,i:IG}))}catch(x){}
