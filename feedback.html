@@ -127,10 +127,12 @@
     const err=document.getElementById('err'); err.style.display='none';
     const body=build(); next.disabled=true; next.textContent='שולח...';
     try{
-      const r=await fetch('https://formsubmit.co/ajax/nachi.muar@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({message:body,_subject:'משוב',_captcha:'false',_template:'basic',_honey:''})});
+      const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),20000);
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({access_key:'15d270f4-1e4a-4f32-85d0-85b37bfe3d5a',subject:'משוב',from_name:'הקוראים הראשונים',message:body,botcheck:''})});
+      clearTimeout(tm);
       const j=await r.json().catch(()=>({}));
-      if(!r.ok||String(j.success)==='false') throw new Error('send');
+      if(!r.ok||j.success!==true) throw new Error('send');
       i=5; sending=false; update();
     }catch(e){
       sending=false; next.disabled=false; next.textContent='שליחה';

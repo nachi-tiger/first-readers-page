@@ -123,7 +123,6 @@
       <div id="codeBox" style="display:none;margin-top:14px">
         <label class="f" for="cd">קוד גישה</label><input type="text" id="cd" autocomplete="off">
         <div class="nav"><span></span><a class="next" id="cdGo" href="#">המשך בלי תשלום</a></div>
-        <p class="hint" style="margin-top:10px">ייפתח מייל מוכן. מספיק ללחוץ "שליחה", ותקבלו אישור תוך שעה.</p>
       </div>
     </div>
 
@@ -197,10 +196,12 @@
   [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){b.onclick=function(){go(+b.dataset.go)}});
   var OWN='nachi.muar@gmail.com';
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+  var W3F='15d270f4-1e4a-4f32-85d0-85b37bfe3d5a';
   function submitForm(sub,body){
-    return fetch('https://formsubmit.co/ajax/'+OWN,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({message:body,_subject:sub,_captcha:'false',_template:'basic',_honey:''})})
-    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||String(j.success)==='false')throw new Error('x')})});
+    var ac=new AbortController(),t=setTimeout(function(){ac.abort()},20000);
+    return fetch('https://api.web3forms.com/submit',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:W3F,subject:sub,from_name:'הקוראים הראשונים',message:body,botcheck:''})})
+    .then(function(r){clearTimeout(t);return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success!==true)throw new Error('x')})},function(e){clearTimeout(t);throw e});
   }
   var FAILMSG='השליחה לא הצליחה, כנראה בגלל החיבור. אפשר ללחוץ שוב. אם זה חוזר, כתבו לי ל-<span dir="ltr">'+OWN+'</span>.';
   function profileBody(){return 'שם: '+NAME+'\nמייל: '+MAIL+'\nטלפון: '+PHONE+'\nאינסטגרם: '+IG}
