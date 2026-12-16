@@ -1,0 +1,21 @@
+name: tick
+# מפעיל את שירות הקוראים (בריפו הפרטי) כל 20 דקות בין 07:00 ל-22:00 שעון ישראל.
+# סיבה: GitHub לא מריץ cron בריפו פרטי בחשבון חינמי, ובריפו ציבורי כן.
+on:
+  schedule:
+    - cron: "7,27,47 5-20 * * *"
+  workflow_dispatch: {}
+permissions: {}
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: trigger readers
+        env:
+          TOKEN: ${{ secrets.READERS_TOKEN }}
+        run: |
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/nachi-tiger/first-readers/actions/workflows/readers.yml/dispatches \
+            -d '{"ref":"main"}'
