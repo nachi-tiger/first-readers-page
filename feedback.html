@@ -87,9 +87,10 @@
 
     <div class="screen thanks">
       <h2>תודה, זה עוזר לי מאוד.</h2>
-      <p class="hint">נפתח מייל מוכן אליי. מספיק ללחוץ "שליחה" שם, והמשוב מגיע אליי.<br>הפרק הבא יגיע ביום חמישי, אחרי שהמשוב יתקבל.</p>
+      <p class="hint">המשוב נשלח אליי ויישאר רק אצלי.<br>הפרק הבא יגיע ביום חמישי.</p>
     </div>
 
+    <div id="err" class="hint" style="display:none;color:#e0a090;margin-top:16px"></div>
     <div class="nav" id="nav"><button class="back" id="back">חזרה</button><button class="next" id="next">הבא</button></div>
   </div>
 </div>
@@ -114,14 +115,30 @@
   const P=new URLSearchParams(location.search);
   const T=P.get('t')||'', C=P.get('c')||'', N=P.get('n')||'';
   if(N||C) document.getElementById('who').textContent=(C==='0'?'פרולוג':'פרק '+C)+(N?' · שלום '+N:'');
-  function send(){
+  let sending=false;
+  function build(){
     const tx=[...document.querySelectorAll('textarea')].map(t=>t.value.trim());
     const chips=[...document.querySelectorAll('.chips button.sel')].map(b=>b.textContent).join(', ');
     const rate=[...scale.children].findIndex(x=>x.classList.contains('sel'))+1;
-    const body='טוקן: '+T+'\nפרק: '+C+'\nשם: '+N+'\n\nכמה רציתי להמשיך (1-5): '+rate+'\nמה נשאר איתי: '+tx[0]+'\nאיפה איבדתי עניין: '+chips+' '+tx[1]+'\nדבר אחד לשנות: '+tx[2]+'\nרגיש או לא נעים: '+tx[3]+'\n';
-    location.href='mailto:nachi.muar@gmail.com?subject='+encodeURIComponent('משוב')+'&body='+encodeURIComponent(body);
+    return 'טוקן: '+T+'\nפרק: '+C+'\nשם: '+N+'\n\nכמה רציתי להמשיך (1-5): '+rate+'\nמה נשאר איתי: '+tx[0]+'\nאיפה איבדתי עניין: '+chips+' '+tx[1]+'\nדבר אחד לשנות: '+tx[2]+'\nרגיש או לא נעים: '+tx[3]+'\n';
   }
-  next.onclick=()=>{if(i===4)send();i++;update()}; back.onclick=()=>{i--;update()};
+  async function send(){
+    if(sending) return; sending=true;
+    const err=document.getElementById('err'); err.style.display='none';
+    const body=build(); next.disabled=true; next.textContent='שולח...';
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/nachi.muar@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({message:body,_subject:'משוב',_captcha:'false',_template:'basic',_honey:''})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||String(j.success)==='false') throw new Error('send');
+      i=5; sending=false; update();
+    }catch(e){
+      sending=false; next.disabled=false; next.textContent='שליחה';
+      err.innerHTML='השליחה לא הצליחה, כנראה בגלל חיבור. אפשר ללחוץ שוב על "שליחה", או <a style="color:#DAA520" href="mailto:nachi.muar@gmail.com?subject='+encodeURIComponent('משוב')+'&body='+encodeURIComponent(body)+'">לשלוח במייל</a>.';
+      err.style.display='block';
+    }
+  }
+  next.onclick=()=>{if(i===4){send();return} i++;update()}; back.onclick=()=>{i--;update()};
   update();
 </script>
 </body>
