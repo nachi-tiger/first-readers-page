@@ -81,7 +81,7 @@
     <div class="screen">
       <div class="meta">שאלה 5 מתוך 5</div>
       <h2>משהו שהרגיש לך רגיש מדי, לא הוגן או לא נעים?</h2>
-      <p class="hint">לאדם, לקהילה, לי או לך. זו הזכות שלך, ואף אחד לא יראה את זה חוץ ממני.</p>
+      <p class="hint">לאדם, לקהילה, לי או לך. זו הזכות שלך לשתף, ואף אחד לא יראה את זה חוץ ממני.</p>
       <textarea placeholder="אפשר להשאיר ריק"></textarea>
     </div>
 
@@ -136,7 +136,7 @@
       i=5; sending=false; update();
     }catch(e){
       sending=false; next.disabled=false; next.textContent='שליחה';
-      err.innerHTML='השליחה לא הצליחה, כנראה בגלל חיבור. אפשר ללחוץ שוב על "שליחה", או <a style="color:#DAA520" href="mailto:nachi.muar@gmail.com?subject='+encodeURIComponent('משוב')+'&body='+encodeURIComponent(body)+'">לשלוח במייל</a>.';
+      err.innerHTML='השליחה לא הצליחה, כנראה בגלל חיבור. אפשר ללחוץ שוב על "שליחה", או <a style="color:#DAA520" href="mailto:nachi.muar@gmail.com?subject='+encodeURIComponent('משוב')+'&body='+encodeURIComponent(body)+'">לשלוח במייל: nachi.muar@gmail.com</a>';
       err.style.display='block';
     }
   }
