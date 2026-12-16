@@ -179,45 +179,36 @@
   document.getElementById('ok').onchange=function(){document.getElementById('n2').disabled=!this.checked};
   document.getElementById('n2').onclick=function(){go(2)};
   document.getElementById('codeLink').onclick=function(ev){ev.preventDefault();document.getElementById('codeBox').style.display='block'};
-  document.getElementById('cdGo').onclick=function(ev){ev.preventDefault();var c=document.getElementById('cd').value.trim();if(!c)return;
-    var body='קוד: '+c+'\n'+profileBody();
-    document.getElementById('doneM').textContent='כמעט סיימנו';
-    document.getElementById('doneH').textContent='עוד שליחה אחת';
-    document.getElementById('doneP').innerHTML='כדי שאקבל את הבקשה שלכם צריך לשלוח מייל אחד אליי. הוא כבר מוכן, ורק צריך לשלוח אותו.';
-    mailBox(document.getElementById('doneQ'),'קוד גישה',body,'<b style="color:var(--gold)">תודה.</b> ההרשמה תיקלט תוך שעה ותקבלו אישור למייל. אם עברה שעה ולא הגיע דבר, כתבו לי ל-<span dir="ltr">'+OWN+'</span>.');
-    go(3)};
-  document.getElementById('wb').onclick=function(){var n=document.getElementById('wn').value.trim(),e=document.getElementById('we').value.trim();
-    if(!n||!/^\S+@\S+\.\S+$/.test(e)){return}
-    var box=document.getElementById('wdone');box.style.display='block';
-    mailBox(box,'רשימת המתנה','שם: '+n+'\nמייל: '+e,'<b style="color:var(--gold)">תודה.</b> תוכלו לצפות לעדכון ממני כשהספר יהיה מוכן.');
-    box.querySelector('.mback').onclick=function(){box.style.display='none';box.innerHTML=''}};
+  document.getElementById('cdGo').onclick=function(ev){ev.preventDefault();var btn=this,c=document.getElementById('cd').value.trim();if(!c||btn.dataset.busy)return;
+    var er=document.getElementById('cdErr');if(!er){er=document.createElement('p');er.id='cdErr';er.className='err';btn.parentNode.appendChild(er)}er.style.display='none';
+    btn.dataset.busy='1';var old=btn.textContent;btn.textContent='שולח...';
+    submitForm('קוד גישה','קוד: '+c+'\n'+profileBody()).then(function(){
+      document.getElementById('doneM').textContent='ההרשמה נקלטה';
+      document.getElementById('doneH').textContent='תודה, הבקשה אצלי';
+      document.getElementById('doneP').innerHTML='אאשר אותה ואחזור אליכם למייל, ויחד איתו יגיע הפרולוג. אם עברו כמה שעות ולא הגיע דבר, כתבו לי ל-<span dir="ltr">'+OWN+'</span>.';
+      go(3);
+    }).catch(function(){er.innerHTML=FAILMSG;er.style.display='block'}).then(function(){btn.dataset.busy='';btn.textContent=old})};
+  document.getElementById('wb').onclick=function(){var btn=this,n=document.getElementById('wn').value.trim(),e=document.getElementById('we').value.trim();
+    if(!n||!/^\S+@\S+\.\S+$/.test(e)||btn.dataset.busy){return}
+    var box=document.getElementById('wdone');box.style.display='block';btn.dataset.busy='1';var old=btn.textContent;btn.textContent='שולח...';box.className='hint';box.innerHTML='';
+    submitForm('רשימת המתנה','שם: '+n+'\nמייל: '+e).then(function(){
+      box.innerHTML='<b style="color:var(--gold)">תודה.</b> תוכלו לצפות לעדכון ממני כשהספר יהיה מוכן.';btn.style.display='none';
+    }).catch(function(){box.innerHTML=FAILMSG;btn.dataset.busy='';btn.textContent=old});};
   [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){b.onclick=function(){go(+b.dataset.go)}});
   var OWN='nachi.muar@gmail.com';
-  function mlink(s,b){return 'mailto:'+OWN+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)}
-  function glink(s,b){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+OWN+'&su='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)}
-  function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-  var ALT='display:inline-block;border:1px solid var(--line);color:var(--text);background:none;padding:10px 16px;border-radius:999px;font:inherit;font-size:14px;margin:4px 0 4px 8px;text-decoration:none;cursor:pointer';
-  function mailBox(el,sub,body,afterHtml){
-    el.innerHTML='<a class="next" href="'+esc(mlink(sub,body))+'">פתיחת המייל המוכן</a>'
-      +'<p class="hint" style="margin:10px 0 18px">לחצו על הכפתור, ובמייל שייפתח לחצו "שליחה". ההרשמה נקלטת רק אחרי שהמייל נשלח.</p>'
-      +'<p class="hint" style="margin:0 0 6px"><b>המייל לא נפתח, או שלא מצאתם אותו?</b> אפשר לשלוח בדרך אחרת:</p>'
-      +'<a style="'+ALT+'" target="_blank" rel="noopener" href="'+esc(glink(sub,body))+'">פתיחה ב-Gmail</a>'
-      +'<button type="button" style="'+ALT+'" class="mcopy">העתקת הפרטים</button>'
-      +'<p class="hint" style="margin:8px 0 6px">או לשלוח ידנית מכל תוכנת מייל אל <b dir="ltr">'+OWN+'</b>, עם הנושא <b>'+esc(sub)+'</b>, ובתוכן המייל:</p>'
-      +'<textarea readonly rows="5" style="width:100%;box-sizing:border-box;background:var(--card,#161616);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:13px">'+esc(body)+'</textarea>'
-      +'<div class="nav"><button type="button" class="back mback">חזרה</button><button type="button" class="next mdone">שלחתי את המייל</button></div>';
-    var ta=el.querySelector('textarea');
-    el.querySelector('.mcopy').onclick=function(){var b=this;try{navigator.clipboard.writeText(body).then(function(){b.textContent='הועתק'})}catch(x){}ta.select();try{document.execCommand('copy');b.textContent='הועתק'}catch(x){}};
-    el.querySelector('.mback').onclick=function(){go(2)};
-    el.querySelector('.mdone').onclick=function(){el.innerHTML=afterHtml};
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+  function submitForm(sub,body){
+    return fetch('https://formsubmit.co/ajax/'+OWN,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({message:body,_subject:sub,_captcha:'false',_template:'basic',_honey:''})})
+    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||String(j.success)==='false')throw new Error('x')})});
   }
+  var FAILMSG='השליחה לא הצליחה, כנראה בגלל החיבור. אפשר ללחוץ שוב. אם זה חוזר, כתבו לי ל-<span dir="ltr">'+OWN+'</span>.';
   function profileBody(){return 'שם: '+NAME+'\nמייל: '+MAIL+'\nטלפון: '+PHONE+'\nאינסטגרם: '+IG}
   if(RET==='success'){
     document.getElementById('doneM').textContent='התשלום התקבל';
     document.getElementById('doneH').textContent='תודה, ההרשמה אצלי';
-    document.getElementById('doneP').innerHTML='ההרשמה שלכם ממתינה עכשיו לאישור שלי. תוך שעה יגיע מייל שמאשר שהיא התקבלה, ואם אאשר, יגיע גם הפרק הראשון.<br><br>עוד צעד קטן, כדי שאכיר אתכם. הוא לא חובה, וההרשמה נקלטה גם בלעדיו:';
-    mailBox(document.getElementById('doneQ'),'פרטי נרשם',profileBody(),'<b style="color:var(--gold)">תודה.</b> הפרטים הגיעו אליי, ואחזור אליכם בקרוב.');
-    document.querySelector('#doneQ .mback').style.display='none';
+    document.getElementById('doneP').innerHTML='ההרשמה שלכם ממתינה עכשיו לאישור שלי. כשאאשר, יגיע אליכם מייל עם הפרולוג.';
+    try{if(NAME&&!localStorage.getItem('frSent'+MAIL)){submitForm('פרטי נרשם',profileBody()).then(function(){localStorage.setItem('frSent'+MAIL,'1')}).catch(function(){})}}catch(x){}
     go(3);
   } else if(RET==='error'){go(2);document.getElementById('n3').insertAdjacentHTML('beforebegin','<p class="err" style="display:block">התשלום לא הושלם. אפשר לנסות שוב.</p>');}
 </script>
