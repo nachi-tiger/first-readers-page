@@ -33,6 +33,7 @@
   input[type=text],input[type=email],input[type=tel]{width:100%;border-radius:12px;border:1px solid var(--line);background:#1f1d18;color:var(--text);padding:14px;font-size:16px;font-family:inherit}
   input:focus{outline:none;border-color:var(--gold)}
   .jump{background:none;border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;font-size:16px;font-weight:700;padding:9px 26px;cursor:pointer;font-family:inherit}
+  .later{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;text-align:center}.later label.f,.later input{text-align:right}.later .jump{margin-top:12px}
   .chk{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:17px;line-height:1.6;cursor:pointer}
   .chk input{width:20px;height:20px;margin-top:3px;accent-color:#DAA520}
   .nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
@@ -46,7 +47,7 @@
   .mail b{color:#333}
   .spots{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 16px;font-size:16px;margin:2px 0 14px}
   .tiny{margin-top:26px;text-align:center}.tiny a{font-size:10px;color:#3d3a33;text-decoration:none}
-  a.next{text-decoration:none}.next{white-space:nowrap}
+  a.next{text-decoration:none}.nav{gap:10px;flex-wrap:wrap}@media (max-width:420px){.next{padding:14px 22px}.jump{padding:10px 14px}}
   .note{font-size:12px;color:#8F8A80;margin-top:20px;line-height:1.7;border-top:1px solid var(--line);padding-top:12px}
   .err{color:#e08b8b;font-size:15px;margin-top:8px;min-height:18px}
 </style>
@@ -75,6 +76,17 @@
       <p class="hint" style="margin:8px 0 0">כל השדות חובה, כדי שאכיר מי הקוראים שלי. הפרטים נשארים אצלי בלבד.</p>
       <div class="err" id="err1"></div>
       <div class="nav"><span></span><button class="next" id="n1">המשך</button></div>
+      <div class="later">
+        <p>לא מתאים לכם כרגע לשלם ולקרוא כל שבוע?</p>
+        <div id="lfields" style="display:none">
+          <label class="f" for="ln">איך קוראים לך?</label><input type="text" id="ln" autocomplete="off">
+          <label class="f" for="le">מייל</label><input type="email" id="le" autocomplete="off" placeholder="name@example.com">
+          <label class="f" for="lp">טלפון</label><input type="tel" id="lp" autocomplete="off">
+          <div class="err" id="lerr"></div>
+        </div>
+        <button type="button" class="jump" id="lb">עדכנו אותי כשהספר יוצא</button>
+        <div id="ldone" class="hint" style="display:none"></div>
+      </div>
     </div>
 
     <!-- 2 -->
@@ -129,6 +141,11 @@
       <p class="hint">תשלום חד-פעמי, בכרטיס אשראי, ביט, אפל פיי או גוגל פיי. אחרי התשלום ההרשמה עוברת אליי לאישור, וכשהיא מאושרת פרק הפתיחה מגיע למייל. אם לא אוכל לאשר, התשלום יוחזר במלואו.</p>
       <p>עותק חתום של הספר למי שנותן משוב על מחצית ממנו ומעלה, כשיודפס.</p>
       <div class="nav"><button class="back" data-go="1">חזרה</button><a class="next" id="n3" href="https://live.payme.io/sale/template/SALE1797-353985ZN-2UC5INQ8-D4UXHV1X">לתשלום מאובטח</a></div>
+      <div class="later">
+        <p>לא מתאים לכם כרגע לשלם ולקרוא כל שבוע?</p>
+        <button type="button" class="jump" id="pb">עדכנו אותי כשהספר יוצא</button>
+        <div id="pdone" class="hint" style="display:none"></div>
+      </div>
       <div class="tiny"><a href="#" id="codeLink">קוד גישה</a></div>
       <div id="codeBox" style="display:none;margin-top:14px">
         <label class="f" for="cd">קוד גישה</label><input type="text" id="cd" autocomplete="off">
@@ -220,6 +237,19 @@
     submitForm('רשימת המתנה','שם: '+n+'\nמייל: '+e+'\nטלפון: '+wp).then(function(){
       box.innerHTML='<b style="color:var(--gold)">תודה.</b> תוכלו לצפות לעדכון ממני כשהספר יהיה מוכן.';btn.style.display='none';
     }).catch(function(){box.innerHTML=FAILMSG;btn.dataset.busy='';btn.textContent=old});};
+  // רשימת המתנה מתוך מסך הפתיחה ומסך התשלום
+  function joinList(btn,n,e,p,done,after){
+    if(btn.dataset.busy)return; btn.dataset.busy='1'; var old=btn.textContent; btn.textContent='שולח...'; done.style.display='none';
+    submitForm('רשימת המתנה','שם: '+n+'\nמייל: '+e+'\nטלפון: '+p).then(function(){
+      done.innerHTML='<b style="color:var(--gold)">תודה.</b> תוכלו לצפות לעדכון ממני כשהספר יהיה מוכן.';btn.style.display='none';if(after)after();
+    }).catch(function(){done.innerHTML=FAILMSG;btn.textContent=old;btn.dataset.busy=''}).then(function(){done.style.display='block'});
+  }
+  document.getElementById('lb').onclick=function(){var box=document.getElementById('lfields'),g=function(i){return document.getElementById(i)};
+    if(box.style.display==='none'){box.style.display='block';[['ln','nm'],['le','em'],['lp','ph']].forEach(function(x){g(x[0]).value=g(x[1]).value});if(!g('ln').value)g('ln').focus();return}
+    var n=g('ln').value.trim(),e=g('le').value.trim(),p=g('lp').value.trim(),err=g('lerr');
+    err.textContent=!n?'נא למלא שם.':!/^\S+@\S+\.\S+$/.test(e)?'נא למלא כתובת מייל תקינה.':'';
+    if(!err.textContent) joinList(this,n,e,p,g('ldone'),function(){box.style.display='none'})};
+  document.getElementById('pb').onclick=function(){joinList(this,NAME,MAIL,PHONE,document.getElementById('pdone'))};
   [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){b.onclick=function(){go(+b.dataset.go)}});
   var OWN='nachi.muar@gmail.com';
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
