@@ -23,32 +23,32 @@
   .prog{display:flex;gap:6px;margin-bottom:22px}
   .prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}
   .prog i.on{background:var(--gold)}
-  .meta{font-size:12px;letter-spacing:1px;color:var(--gold)}
-  h2{font-family:'Bona Nova','Times New Roman',serif;font-size:27px;line-height:1.3;margin:10px 0 8px}
-  h3{font-family:'Bona Nova','Times New Roman',serif;font-size:18px;color:var(--gold);margin:18px 0 4px}
-  p,li{font-size:15px;line-height:1.75;color:var(--text);margin:4px 0}
+  .meta{font-size:14px;letter-spacing:1px;color:var(--gold)}
+  h2{font-family:'Bona Nova','Times New Roman',serif;font-size:29px;line-height:1.3;margin:10px 0 8px}
+  h3{font-family:'Bona Nova','Times New Roman',serif;font-size:21px;color:var(--gold);margin:22px 0 6px}
+  p,li{font-size:17px;line-height:1.75;color:var(--text);margin:8px 0}
   ul{margin:4px 0;padding-right:20px}
-  .hint{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.6}
-  label.f{display:block;font-size:14px;color:var(--muted);margin:16px 0 6px}
-  input[type=text],input[type=email]{width:100%;border-radius:12px;border:1px solid var(--line);background:#1f1d18;color:var(--text);padding:14px;font-size:16px;font-family:inherit}
+  .hint{font-size:16px;color:var(--muted);margin:0 0 18px;line-height:1.6}
+  label.f{display:block;font-size:16px;color:var(--muted);margin:16px 0 6px}
+  input[type=text],input[type=email],input[type=tel]{width:100%;border-radius:12px;border:1px solid var(--line);background:#1f1d18;color:var(--text);padding:14px;font-size:16px;font-family:inherit}
   input:focus{outline:none;border-color:var(--gold)}
-  .agree{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px 16px 14px;background:#121212}
-  .chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px;line-height:1.6;cursor:pointer}
+  .jump{background:none;border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;font-size:16px;font-weight:700;padding:9px 26px;cursor:pointer;font-family:inherit}
+  .chk{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:17px;line-height:1.6;cursor:pointer}
   .chk input{width:20px;height:20px;margin-top:3px;accent-color:#DAA520}
   .nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
   .next{background:var(--gold);color:#0B0B0B;border:0;border-radius:999px;font-weight:700;font-size:17px;padding:14px 36px;cursor:pointer;text-decoration:none;display:inline-block}
   .next:disabled{opacity:.35;cursor:default}
-  .back{background:none;border:0;color:var(--muted);font-size:14px;cursor:pointer}
+  .back{background:none;border:0;color:var(--muted);font-size:16px;cursor:pointer}
   .screen{display:none}.screen.on{display:block}
   .price{font-family:'Bona Nova',serif;font-size:44px;color:var(--gold);margin:6px 0}
   .mail{background:#F9F9F9;color:#333;border-radius:12px;padding:18px 20px;margin-top:14px}
   .mail p{color:#333;font-size:14px}
   .mail b{color:#333}
-  .spots{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 16px;font-size:14px;margin:2px 0 14px}
+  .spots{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 16px;font-size:16px;margin:2px 0 14px}
   .tiny{margin-top:26px;text-align:center}.tiny a{font-size:10px;color:#3d3a33;text-decoration:none}
-  a.next{text-decoration:none}
+  a.next{text-decoration:none}.next{white-space:nowrap}
   .note{font-size:12px;color:#8F8A80;margin-top:20px;line-height:1.7;border-top:1px solid var(--line);padding-top:12px}
-  .err{color:#e08b8b;font-size:13px;margin-top:8px;min-height:18px}
+  .err{color:#e08b8b;font-size:15px;margin-top:8px;min-height:18px}
 </style>
 </head>
 <body>
@@ -61,7 +61,7 @@
     <!-- 1 -->
     <div class="screen on">
       <div class="meta">הקוראים הראשונים</div>
-      <h2>רוצים לקרוא את הספר לפני כולם?</h2>
+      <h2>רוצים לקרוא את הספר על קהילת יבנאל לפני כולם?</h2>
       <div class="spots" id="spots"></div>
       <p class="hint">פרק בשבוע, ובתמורה משוב כן. כמה פרטים וסיימנו.</p>
       <label class="f" for="nm">איך קוראים לך? *</label>
@@ -82,30 +82,40 @@
       <div class="meta">ההסכם בינינו</div>
       <h2>שלום, ותודה שאתם איתי, זה מרגש!</h2>
       <div class="agree">
-        <p>כולכם אמרתם לי שאני חייב לכתוב ספר על החיים הקיצוניים שעברתי. עכשיו, לראשונה, אני פותח הכל - בלי פילטרים: הילדות בקהילה החסידית הסגורה ביבנאל, קרבות החסידים והחילונים, הרצון לברוח - ואז: הדרך לתפקיד עוזרו של האדמו"ר, חתונה בגיל צעיר, הטירוף בצבא, היציאה בשאלה והחיבור בין העולמות. כל הסודות נחשפים!</p>
-        <p>הספר בשלבי עריכה והשלמת קטעים. אני לא אובייקטיבי, אבל תרשמו מה אמרתי: זה הולך להיות אחד הספרים המרתקים שתקראו.</p>
-        <p>אתם הקוראים הראשונים, ולכן הסכם קצר בינינו.</p>
-        <h3>מה אני נותן</h3>
-        <ul><li>פרק בשבוע, בקובץ אישי.</li><li>בסוף: עותק חתום של הספר, אם יודפס.</li></ul>
-        <h3>מה אני מבקש</h3>
+        <p><b>שימו כיפה. אתם נכנסים.</b></p>
+        <p>לשולחן השבת של הרבי. לחתונה שנערכת בסתר. לחדר בברוקלין, שבו מסך מראה לו את חסידיו מעבר לים. לרגע שבו הוא בוכה לבדו על זוג בלי ילדים, לנסיעה שבה הוא קורא את מחשבותיי, ולערב שבו הוא מדגים לי איך להתחמק מהצבא.</p>
+        <p>הייתי הגבאי של האדמו״ר וחבר מועצה ביבנאל. יצאתי בשאלה, והיום אני עומד בראש קהילה של יוצאים מהחברה החרדית, ומחבר בין העולמות.</p>
+        <p><b>בפעם הראשונה הכל על השולחן:</b></p>
         <ul>
-          <li><b>משוב אמיתי</b> אחרי כל פרק: מה עבד, ובעיקר מה לא. "מדהים" משמח אותי, אבל הערה כנה שווה יותר. פרקים חדשים נפתחים רק אחרי משוב.</li>
+          <li>איך מושבה חקלאית שקטה בצפון הפכה לעיר ברסלבית, למרות כל ההתנגדות?</li>
+          <li>מה קורה כשהחסידים יוצאים למלחמה זה בזה?</li>
+          <li>מה מסתתר מאחורי האיסורים: הסרטים, הבנות, התשוקות?</li>
+          <li>למה נשארתי כל כך הרבה זמן?</li>
+          <li>ואיך בסוף יצאתי?</li>
+        </ul>
+        <p>וגם מה שקשה לעזוב: החיים המלאים במשמעות, והאמונה שהגאולה ממש מעבר לפינה.</p>
+        <p>את הדרך פנימה אני מכיר. הדרך החוצה עלתה לי כמעט בהכל.</p>
+        <h3>ההזדמנות שלכם</h3>
+        <p>אני לא יודע מתי הספר ייצא. עוד חצי שנה? שנה? יותר? <b>לכם הוא מגיע עכשיו, בזמן שהוא עוד נכתב.</b></p>
+        <ul>
+          <li><b>פרק בשבוע, בקובץ אישי.</b> לפני כולם.</li>
+          <li><b>קטעים שרק אתם תראו.</b> חלק ממה שתקראו לא ייכנס לספר המודפס.</li>
+          <li><b>השפעה על הספר.</b> אתם אומרים לי מה עובד, על מה בא לכם לשמוע עוד ומה מוגזם.</li>
+          <li><b>עותק חתום,</b> למי שנתן משוב על מחצית מהספר ומעלה, כשיודפס.</li>
+        </ul>
+        <h3>האחריות שלכם</h3>
+        <ul>
+          <li><b>משוב אמיתי אחרי כל פרק:</b> מה עבד, ובעיקר מה לא. "מדהים" משמח אותי, אבל הערה כנה שווה יותר. פרק חדש נפתח רק אחרי משוב.</li>
           <li><b>סודיות.</b> זו טיוטה שעוד לא יצאה לאור: לא להעביר, לא לצלם, לא לצטט, לא לשתף ולא לספר פרטי עלילה עד שהספר יתפרסם. מותר לומר: "הספר של נחי אצלי בקריאה, וזה יפה ברמות" 😉</li>
         </ul>
-        <h3>עוד כמה דברים</h3>
+        <h3>כדאי לדעת</h3>
         <ul>
-          <li>הקובץ אישי: שמכם בתחתית כל עמוד, והוא נשלח רק ל-15 קוראים שרוצים להיות ראשונים ליהנות ממנו ושותפים להצלחה שלו.</li>
-          <li>הקובץ מותאם לטלפון: כתב גדול ונעים לקריאה. בספר המודפס העיצוב ייראה אחרת.</li>
-          <li>ההערות ישמשו אותי לשיפור הספר.</li>
+          <li><b>רק 15 קוראים,</b> ואני מאשר כל הצטרפות באופן אישי. אני שומר לעצמי את הזכות לא לאשר, מכל סיבה ובלי לנמק, ואז דמי ההתחייבות יוחזרו במלואם.</li>
+          <li><b>דמי התחייבות: 148 ש"ח,</b> בתשלום אחד לפני פרק הפתיחה.</li>
+          <li>הקובץ אישי, שמכם בתחתית כל עמוד, והוא מותאם לקריאה בטלפון. בספר המודפס העיצוב ייראה אחרת.</li>
           <li>הטקסט והזכויות בו שלי. השמות בטיוטה עשויים להיות בדויים ולהשתנות.</li>
         </ul>
-        <h3>מי נכנס לקבוצה</h3>
-        <ul><li>הקבוצה מוגבלת ל-15 קוראים, ואני מאשר כל הצטרפות באופן אישי.</li>
-        <li>אני שומר לעצמי את הזכות שלא לאשר הצטרפות, מכל סיבה, בלי צורך לנמק. במקרה כזה דמי ההתחייבות יוחזרו במלואם.</li></ul>
-        <h3>כסף</h3>
-        <ul><li>דמי התחייבות: 148 ש"ח, בתשלום אחד לפני הפרק הראשון.</li>
-        <li>השותפים למשוב על 50% ומעלה מהספר יקבלו גם עותק חתום כשהוא יודפס (ונחזיק אצבעות שזה יקרה).</li></ul>
-        <p style="margin-top:14px">תודה, ומחכה לקרוא את מה שתגידו.<br>נחי</p>
+        <p style="margin-top:18px">תודה, ומחכה לקרוא את מה שתגידו.<br>נחי</p>
       </div>
       <label class="chk"><input type="checkbox" id="ok"> קראתי והסכמתי לתנאים, כולל הסודיות.</label>
       <div class="nav"><button class="back" data-go="0">חזרה</button><button class="next" id="n2" disabled>המשך לתשלום</button></div>
@@ -116,8 +126,8 @@
       <div class="meta">שלב אחרון</div>
       <h2>דמי התחייבות</h2>
       <div class="price">148 ₪</div>
-      <p class="hint">תשלום חד-פעמי, בכרטיס אשראי, ביט, אפל פיי או גוגל פיי. אחרי התשלום ההרשמה עוברת אליי לאישור, וכשהיא מאושרת הפרק הראשון מגיע למייל. אם לא אוכל לאשר, התשלום יוחזר במלואו.</p>
-      <p>הסכום הופך גם לעותק חתום של הספר, כשתמסרו משוב כמוסכם.</p>
+      <p class="hint">תשלום חד-פעמי, בכרטיס אשראי, ביט, אפל פיי או גוגל פיי. אחרי התשלום ההרשמה עוברת אליי לאישור, וכשהיא מאושרת פרק הפתיחה מגיע למייל. אם לא אוכל לאשר, התשלום יוחזר במלואו.</p>
+      <p>עותק חתום של הספר למי שנותן משוב על מחצית ממנו ומעלה, כשיודפס.</p>
       <div class="nav"><button class="back" data-go="1">חזרה</button><a class="next" id="n3" href="https://live.payme.io/sale/template/SALE1797-353985ZN-2UC5INQ8-D4UXHV1X">לתשלום מאובטח</a></div>
       <div class="tiny"><a href="#" id="codeLink">קוד גישה</a></div>
       <div id="codeBox" style="display:none;margin-top:14px">
@@ -128,11 +138,24 @@
 
     <!-- waitlist -->
     <div class="screen" id="wl">
-      <div class="meta">כאן מצטרפים לחגיגה</div>
-      <h2>קבוצת הקוראים הראשונה התמלאה</h2>
-      <p>כולכם אמרתם לי שאני חייב לכתוב ספר על החיים הקיצוניים שעברתי. עכשיו, לראשונה, אני פותח הכל - בלי פילטרים: הילדות בקהילה החסידית הסגורה ביבנאל, קרבות החסידים והחילונים, הרצון לברוח - ואז: הדרך לתפקיד עוזרו של האדמו"ר, חתונה בגיל צעיר, הטירוף בצבא, היציאה בשאלה והחיבור בין העולמות. כל הסודות נחשפים!</p>
-      <p>הספר בשלבי עריכה והשלמת קטעים. אני לא אובייקטיבי, אבל תרשמו מה אמרתי: זה הולך להיות אחד הספרים המרתקים שתקראו.</p>
-      <p class="hint"><b>רוצים להיות בין הרוכשים הראשונים של הספר? השאירו פרטים ואעדכן אתכם ראשונים, לפני כולם, כשהספר יהיה מוכן.</b><br>נחי מל</p>
+      <div class="meta">כל הסודות על השולחן - בפעם הראשונה</div>
+      <h2>הספר עוד נכתב. רוצים לקבל אותו ראשונים?</h2>
+      <p id="wfull" style="color:var(--gold)">קבוצת הקוראים הראשונים כבר התמלאה, אבל יש עוד דרך להיות מהראשונים.</p>
+      <p><button type="button" class="jump" id="wjump">להרשמה</button></p>
+      <p><b>שימו כיפה. אתם נכנסים.</b></p>
+      <p>לשולחן השבת של הרבי. לחתונה שנערכת בסתר. לחדר בברוקלין, שבו מסך מראה לו את חסידיו מעבר לים. לרגע שבו הוא בוכה לבדו על זוג בלי ילדים, לנסיעה שבה הוא קורא את מחשבותיי, ולערב שבו הוא מדגים לי איך להתחמק מהצבא.</p>
+      <p>הייתי הגבאי של האדמו״ר וחבר מועצה ביבנאל. יצאתי בשאלה, והיום אני עומד בראש קהילה של יוצאים מהחברה החרדית, ומחבר בין העולמות.</p>
+      <p><b>בפעם הראשונה הכל על השולחן:</b></p>
+      <ul>
+        <li>איך מושבה חקלאית שקטה בצפון הפכה לעיר ברסלבית, למרות כל ההתנגדות?</li>
+        <li>מה קורה כשהחסידים יוצאים למלחמה זה בזה?</li>
+        <li>מה מסתתר מאחורי האיסורים: הסרטים, הבנות, התשוקות?</li>
+        <li>למה נשארתי כל כך הרבה זמן?</li>
+        <li>ואיך בסוף יצאתי?</li>
+      </ul>
+      <p>וגם מה שקשה לעזוב: החיים המלאים במשמעות, והאמונה שהגאולה ממש מעבר לפינה.</p>
+      <p>את הדרך פנימה אני מכיר. הדרך החוצה עלתה לי כמעט בהכל.</p>
+      <p><b>הספר בשלבי עריכה, אבל הוא הולך לכבוש את המדפים. רוצים להיות בין הרוכשים הראשונים? השאירו פרטים ואעדכן אתכם לפני כולם, כשהספר יהיה מוכן.</b><br>נחי מל</p>
       <label class="f" for="wn">איך קוראים לך?</label><input type="text" id="wn">
       <label class="f" for="we">מייל</label><input type="email" id="we" placeholder="name@example.com">
       <label class="f" for="wp">טלפון</label><input type="tel" id="wp">
@@ -145,7 +168,7 @@
       <div class="meta" id="doneM">כמעט סיימנו</div>
       <h2 id="doneH">נפתח מייל מוכן</h2>
       <p id="doneP">לחצו "שליחה" במייל שנפתח, והרשמתכם תיקלט תוך שעה.</p>
-      <div id="doneQ"> אני מאשר כל קורא באופן אישי, ואחזור אליכם בקרוב. ברגע שתאושרו, הפרק הראשון יגיע למייל, ומשם פרק בשבוע, מדי חמישי, אחרי שתמלאו את המשוב על הקודם. אם לא אוכל לאשר, תקבלו החזר מלא.<br><br><b style="color:var(--gold)">שימו לב:</b> המיילים ממני עלולים להגיע לספאם. אם לא ראיתם מייל בתיבה הראשית בשעה הקרובה, בדקו שם וסמנו "לא ספאם", והוסיפו את <span dir="ltr">nachi.muar@gmail.com</span> לאנשי הקשר.</div>
+      <div id="doneQ"> אני מאשר כל קורא באופן אישי, ואחזור אליכם בקרוב. ברגע שתאושרו, פרק הפתיחה יגיע למייל, ומשם פרק בשבוע, מדי חמישי, אחרי שתמלאו את המשוב על הקודם. אם לא אוכל לאשר, תקבלו החזר מלא.<br><br><b style="color:var(--gold)">שימו לב:</b> המיילים ממני עלולים להגיע לספאם. אם לא ראיתם מייל בתיבה הראשית בשעה הקרובה, בדקו שם וסמנו "לא ספאם", והוסיפו את <span dir="ltr">nachi.muar@gmail.com</span> לאנשי הקשר.</div>
       
     </div>
   </div>
@@ -187,9 +210,10 @@
     submitForm('קוד גישה','קוד: '+c+'\n'+profileBody()).then(function(){
       document.getElementById('doneM').textContent='ההרשמה נקלטה';
       document.getElementById('doneH').textContent='תודה, הבקשה אצלי';
-      document.getElementById('doneP').innerHTML='אאשר אותה ואחזור אליכם למייל, ויחד איתו יגיע הפרולוג. אם עברו כמה שעות ולא הגיע דבר, עדכנו אותי בפרטי.';
+      document.getElementById('doneP').innerHTML='אאשר אותה ואחזור אליכם למייל, ויחד איתו יגיע פרק הפתיחה. אם עברו כמה שעות ולא הגיע דבר, עדכנו אותי בפרטי.';
       go(3);
     }).catch(function(){er.innerHTML=FAILMSG;er.style.display='block'}).then(function(){btn.dataset.busy='';btn.textContent=old})};
+  document.getElementById('wjump').onclick=function(){var f=document.getElementById('wn');f.scrollIntoView({behavior:'smooth',block:'center'});f.focus({preventScroll:true})};
   document.getElementById('wb').onclick=function(){var btn=this,n=document.getElementById('wn').value.trim(),e=document.getElementById('we').value.trim(),wp=document.getElementById('wp').value.trim();
     if(!n||!/^\S+@\S+\.\S+$/.test(e)||btn.dataset.busy){return}
     var box=document.getElementById('wdone');box.style.display='block';btn.dataset.busy='1';var old=btn.textContent;btn.textContent='שולח...';box.className='hint';box.innerHTML='';
