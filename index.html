@@ -141,11 +141,6 @@
       <p class="hint">תשלום חד-פעמי, בכרטיס אשראי, ביט, אפל פיי או גוגל פיי. אחרי התשלום ההרשמה עוברת אליי לאישור, וכשהיא מאושרת פרק הפתיחה מגיע למייל. אם לא אוכל לאשר, התשלום יוחזר במלואו.</p>
       <p>עותק חתום של הספר למי שנותן משוב על מחצית ממנו ומעלה, כשיודפס.</p>
       <div class="nav"><button class="back" data-go="1">חזרה</button><a class="next" id="n3" href="https://live.payme.io/sale/template/SALE1797-353985ZN-2UC5INQ8-D4UXHV1X">לתשלום מאובטח</a></div>
-      <div class="later">
-        <p>לא מתאים לכם כרגע לשלם ולקרוא כל שבוע?</p>
-        <button type="button" class="jump" id="pb">עדכנו אותי כשהספר יוצא</button>
-        <div id="pdone" class="hint" style="display:none"></div>
-      </div>
       <div class="tiny"><a href="#" id="codeLink">קוד גישה</a></div>
       <div id="codeBox" style="display:none;margin-top:14px">
         <label class="f" for="cd">קוד גישה</label><input type="text" id="cd" autocomplete="off">
@@ -237,7 +232,7 @@
     submitForm('רשימת המתנה','שם: '+n+'\nמייל: '+e+'\nטלפון: '+wp).then(function(){
       box.innerHTML='<b style="color:var(--gold)">תודה.</b> תוכלו לצפות לעדכון ממני כשהספר יהיה מוכן.';btn.style.display='none';
     }).catch(function(){box.innerHTML=FAILMSG;btn.dataset.busy='';btn.textContent=old});};
-  // רשימת המתנה מתוך מסך הפתיחה ומסך התשלום
+  // רשימת המתנה מתוך מסך הפתיחה
   function joinList(btn,n,e,p,done,after){
     if(btn.dataset.busy)return; btn.dataset.busy='1'; var old=btn.textContent; btn.textContent='שולח...'; done.style.display='none';
     submitForm('רשימת המתנה','שם: '+n+'\nמייל: '+e+'\nטלפון: '+p).then(function(){
@@ -249,7 +244,6 @@
     var n=g('ln').value.trim(),e=g('le').value.trim(),p=g('lp').value.trim(),err=g('lerr');
     err.textContent=!n?'נא למלא שם.':!/^\S+@\S+\.\S+$/.test(e)?'נא למלא כתובת מייל תקינה.':'';
     if(!err.textContent) joinList(this,n,e,p,g('ldone'),function(){box.style.display='none'})};
-  document.getElementById('pb').onclick=function(){joinList(this,NAME,MAIL,PHONE,document.getElementById('pdone'))};
   [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){b.onclick=function(){go(+b.dataset.go)}});
   var OWN='nachi.muar@gmail.com';
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
