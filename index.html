@@ -76,17 +76,6 @@
       <p class="hint" style="margin:8px 0 0">כל השדות חובה, כדי שאכיר מי הקוראים שלי. הפרטים נשארים אצלי בלבד.</p>
       <div class="err" id="err1"></div>
       <div class="nav"><span></span><button class="next" id="n1">המשך</button></div>
-      <div class="later">
-        <p>לא מתאים לכם כרגע לשלם ולקרוא כל שבוע?</p>
-        <div id="lfields" style="display:none">
-          <label class="f" for="ln">איך קוראים לך?</label><input type="text" id="ln" autocomplete="off">
-          <label class="f" for="le">מייל</label><input type="email" id="le" autocomplete="off" placeholder="name@example.com">
-          <label class="f" for="lp">טלפון</label><input type="tel" id="lp" autocomplete="off">
-          <div class="err" id="lerr"></div>
-        </div>
-        <button type="button" class="jump" id="lb">עדכנו אותי כשהספר יוצא</button>
-        <div id="ldone" class="hint" style="display:none"></div>
-      </div>
     </div>
 
     <!-- 2 -->
@@ -131,6 +120,11 @@
       </div>
       <label class="chk"><input type="checkbox" id="ok"> קראתי והסכמתי לתנאים, כולל הסודיות.</label>
       <div class="nav"><button class="back" data-go="0">חזרה</button><button class="next" id="n2" disabled>המשך לתשלום</button></div>
+      <div class="later">
+        <p>לא מתאים לכם כרגע לשלם ולקרוא כל שבוע?</p>
+        <button type="button" class="jump" id="lb">עדכנו אותי כשהספר יוצא</button>
+        <div id="ldone" class="hint" style="display:none"></div>
+      </div>
     </div>
 
     <!-- 3 -->
@@ -232,18 +226,13 @@
     submitForm('רשימת המתנה','שם: '+n+'\nמייל: '+e+'\nטלפון: '+wp).then(function(){
       box.innerHTML='<b style="color:var(--gold)">תודה.</b> תוכלו לצפות לעדכון ממני כשהספר יהיה מוכן.';btn.style.display='none';
     }).catch(function(){box.innerHTML=FAILMSG;btn.dataset.busy='';btn.textContent=old});};
-  // רשימת המתנה מתוך מסך הפתיחה
-  function joinList(btn,n,e,p,done,after){
-    if(btn.dataset.busy)return; btn.dataset.busy='1'; var old=btn.textContent; btn.textContent='שולח...'; done.style.display='none';
-    submitForm('רשימת המתנה','שם: '+n+'\nמייל: '+e+'\nטלפון: '+p).then(function(){
-      done.innerHTML='<b style="color:var(--gold)">תודה.</b> תוכלו לצפות לעדכון ממני כשהספר יהיה מוכן.';btn.style.display='none';if(after)after();
+  // רשימת המתנה מדף ההסכם: הפרטים כבר מולאו בדף הראשון
+  document.getElementById('lb').onclick=function(){var btn=this,done=document.getElementById('ldone');if(btn.dataset.busy)return;
+    btn.dataset.busy='1';var old=btn.textContent;btn.textContent='שולח...';done.style.display='none';
+    submitForm('רשימת המתנה','שם: '+NAME+'\nמייל: '+MAIL+'\nטלפון: '+PHONE).then(function(){
+      done.innerHTML='<b style="color:var(--gold)">תודה.</b> תוכלו לצפות לעדכון ממני כשהספר יהיה מוכן.';btn.style.display='none';
     }).catch(function(){done.innerHTML=FAILMSG;btn.textContent=old;btn.dataset.busy=''}).then(function(){done.style.display='block'});
-  }
-  document.getElementById('lb').onclick=function(){var box=document.getElementById('lfields'),g=function(i){return document.getElementById(i)};
-    if(box.style.display==='none'){box.style.display='block';[['ln','nm'],['le','em'],['lp','ph']].forEach(function(x){g(x[0]).value=g(x[1]).value});if(!g('ln').value)g('ln').focus();return}
-    var n=g('ln').value.trim(),e=g('le').value.trim(),p=g('lp').value.trim(),err=g('lerr');
-    err.textContent=!n?'נא למלא שם.':!/^\S+@\S+\.\S+$/.test(e)?'נא למלא כתובת מייל תקינה.':'';
-    if(!err.textContent) joinList(this,n,e,p,g('ldone'),function(){box.style.display='none'})};
+  };
   [].slice.call(document.querySelectorAll('[data-go]')).forEach(function(b){b.onclick=function(){go(+b.dataset.go)}});
   var OWN='nachi.muar@gmail.com';
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
