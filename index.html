@@ -240,7 +240,7 @@
   function submitForm(sub,body){
     var ac=new AbortController(),t=setTimeout(function(){ac.abort()},20000);
     return fetch('https://api.web3forms.com/submit',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({access_key:W3F,subject:sub,from_name:'הקוראים הראשונים',message:body,botcheck:''})})
+      body:JSON.stringify({access_key:W3F,subject:sub,from_name:'הקוראים הראשונים',message:(sub==='רשימת המתנה'?'לרשימות שלי: https://github.com/nachi-tiger/first-readers/blob/main/lists.md\n':'')+body,botcheck:''})})
     .then(function(r){clearTimeout(t);return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success!==true)throw new Error('x')})},function(e){clearTimeout(t);throw e});
   }
   var FAILMSG='השליחה לא הצליחה, כנראה בגלל החיבור. אפשר ללחוץ שוב. אם זה חוזר, כתבו לי ל-<span dir="ltr">'+OWN+'</span>.';
